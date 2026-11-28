@@ -1,0 +1,43 @@
+import fs from "fs";
+import { spawn } from "child_process";
+const out = process.argv[2] || "/tmp/shots";
+const init = fs.readFileSync("/tmp/shots/initdata.txt", "utf8");
+const chrome = spawn("google-chrome", ["--headless=new", "--no-sandbox", "--disable-gpu", "--remote-debugging-port=9333", "--user-data-dir=/tmp/chr" + Date.now(), "--window-size=390,844", "about:blank"], { stdio: "ignore" });
+await new Promise((r) => setTimeout(r, 2500));
+const tabs = await (await fetch("http://127.0.0.1:9333/json")).json();
+const ws = new WebSocket(tabs.find((t) => t.type === "page").webSocketDebuggerUrl);
+await new Promise((r) => (ws.onopen = r));
+let id = 0; const pend = new Map();
+ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id && pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } };
+const send = (method, params = {}) => new Promise((res) => { const i = ++id; pend.set(i, res); ws.send(JSON.stringify({ id: i, method, params })); });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const ev = async (expr) => (await send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true })).result?.result?.value;
+const shot = async (name) => { const r = await send("Page.captureScreenshot", { format: "png" }); fs.writeFileSync(`${out}/${name}.png`, Buffer.from(r.result.data, "base64")); console.log("shot", name); };
+const click = async (sel) => { const r = await ev(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});if(!e)return false;e.click();return true})()`); if (!r) console.log("MISSING", sel); await sleep(900); };
+await send("Page.enable"); await send("Network.enable");
+await send("Network.setBlockedURLs", { urls: ["*telegram.org*"] });
+await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+await send("Page.addScriptToEvaluateOnNewDocument", { source: `
+window.Telegram={WebApp:{initData:${JSON.stringify(init)},initDataUnsafe:{},themeParams:{},colorScheme:'light',ready(){},expand(){},close(){},
+ BackButton:{show(){},hide(){},onClick(){}},HapticFeedback:{impactOccurred(){}},showConfirm:(m,cb)=>cb(true),onEvent(){},openTelegramLink(){}}};
+navigator.geolocation.getCurrentPosition=(ok)=>ok({coords:{latitude:8.756,longitude:38.985}});
+try{localStorage.setItem('mg_mode','shop:1')}catch(e){}window.__errs=[];window.addEventListener('error',e=>window.__errs.push(e.message));window.addEventListener('unhandledrejection',e=>window.__errs.push(String(e.reason)));` });
+
+await send("Page.navigate", { url: "http://127.0.0.1:8099/app" }); await sleep(2500);
+const R = {};
+await ev(`S.stack=[{screen:"orders",params:{}},{screen:"order",params:{id:${+fs.readFileSync("/tmp/shots/ids.txt","utf8").split(",")[2]}}}];S.tab="orders";render()`); await sleep(1500);
+R.stars = await ev(`document.querySelectorAll('.stars button').length`);
+const col = `(()=>{const b=[...document.querySelectorAll('.stars button')];return b.map(x=>{const s=x.querySelector('svg');const c=s?getComputedStyle(s):null;return c?c.fill+'|'+c.stroke:'nosvg'})})()`;
+R.before = await ev(col);
+await click('.stars[data-for="shop"] button[data-n="3"]'); await sleep(400);
+R.after = await ev(col);
+R.on = await ev(`[...document.querySelectorAll('.stars button.on')].length`);
+await shot("star3");
+await ev(`S.stack=[{screen:"home",params:{}},{screen:"shop",params:{id:${3}}}];S.tab="home";render()`); await sleep(1500);
+R.favBefore = await ev(`document.querySelector('#fav')?.innerHTML.slice(0,60)`);
+await click('#fav'); await sleep(800);
+R.favAfter = await ev(`document.querySelector('#fav')?.innerHTML.slice(0,60)`);
+R.favCls = await ev(`(()=>{const s=document.querySelector('#fav svg');return s?getComputedStyle(s).fill:'none'})()`);
+R.errs = await ev(`window.__errs`);
+console.log("RESULT", JSON.stringify(R));
+process.exit(0);
