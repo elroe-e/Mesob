@@ -192,7 +192,7 @@ body{-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
 .st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--accent)}
 .st.ok{background:rgba(47,158,68,.13);color:var(--ok)}.st.bad{background:rgba(224,49,49,.12);color:var(--bad)}.st.wait{background:rgba(240,140,0,.15);color:var(--warn)}
 .rcard{display:flex;align-items:center;gap:12px}
-.rcard .av{width:46px;height:46px;border-radius:50%;background:var(--soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex:none}
+.rcard .av{width:48px;height:48px;border-radius:50%;background:var(--page);color:var(--text);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:17px;flex:none}
 .rcard .call{width:44px;height:44px;border-radius:50%;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;margin-left:auto;flex:none}
 .mi{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
 .mi:last-child{border-bottom:0}
@@ -206,7 +206,7 @@ body{-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
 .skeleton{border-radius:var(--r)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* ===== Daily Go brand layer v3: warm neutrals, ink + one orange, Inter, 3 radii, line icons ===== */
+/* ===== Mesob Delivery brand layer v3: warm neutrals, ink + one orange, Inter, 3 radii, line icons ===== */
 body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Ethiopic",sans-serif;font-feature-settings:"cv11","ss03";letter-spacing:-.011em}
 .stats b,.price,.gp,.row b,.sbar b,.hero .big,.st,.rate{font-variant-numeric:tabular-nums}
 .wm{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:20px;letter-spacing:-.035em;color:var(--ink)}
@@ -269,26 +269,27 @@ img{animation:imgin .4s ease both}@keyframes imgin{from{opacity:0}to{opacity:1}}
 .mrow{padding:14px}
 
 /* ===== order tracking v3 ===== */
-.ohero{margin:14px 16px;border-radius:var(--r-l);padding:20px;color:#fff;background:radial-gradient(120% 150% at 100% 0,rgba(232,89,12,.6),rgba(232,89,12,0) 60%),var(--ink);box-shadow:0 22px 34px -20px rgba(23,20,18,.65)}
-.ohero.ok{background:radial-gradient(120% 150% at 100% 0,rgba(47,158,68,.55),rgba(47,158,68,0) 60%),var(--ink)}.ohero.bad{background:radial-gradient(120% 150% at 100% 0,rgba(217,54,54,.5),rgba(217,54,54,0) 60%),var(--ink)}
-.ohero .top{display:flex;align-items:center;gap:14px}.ohero .ib{width:54px;height:54px;border-radius:var(--r);background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none}.ohero .ib .ic{width:27px;height:27px;color:#ffb47a}
-.ohero.ok .ib .ic{color:#8ce99a}.ohero.bad .ib .ic{color:#ff8787}
-.ohero small{display:block;opacity:.65;font-size:12px;letter-spacing:.02em;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ohero h2{margin:0;font-size:25px;font-weight:800;letter-spacing:-.045em;line-height:1.1}
+.ohero{margin:12px 16px;border-radius:var(--r-l);padding:20px;color:#fff;background:var(--ink)}
+.ohero .top{display:flex;align-items:center;gap:12px}.ohero .ib{position:relative;width:56px;height:56px;border-radius:var(--r);background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none}.ohero .ib .ic{width:28px;height:28px;color:rgba(255,255,255,.88)}
+/* signature: the logo's speed lines, only while the order is moving */
+.ohero.moving .ib .ic{transform:translateX(4px)}.ohero.moving .ib::before,.ohero.moving .ib::after{content:"";position:absolute;left:8px;width:8px;height:2px;border-radius:2px;background:var(--accent)}.ohero.moving .ib::before{top:23px}.ohero.moving .ib::after{top:31px;width:5px;left:10px}
+.ohero.ok .ib .ic{color:#4cc38a}.ohero.bad .ib .ic{color:#e5484d}
+.ohero small{display:block;opacity:.65;font-size:12px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ohero h2{margin:0;font-size:24px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
 .ohero p{margin:12px 0 0;opacity:.78;font-size:14px}
-.oseg{display:flex;gap:5px;margin:18px 0 8px}.oseg i{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.16)}.oseg i.d{background:#fff}.oseg i.n{background:var(--accent);animation:pulse 1.6s ease-in-out infinite}
+.oseg{display:flex;gap:4px;margin:20px 0 8px}.oseg i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.16)}.oseg i.d{background:#fff}.oseg i.n{background:var(--accent);animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
-.olab{display:flex;gap:5px}.olab span{flex:1;text-align:center;font-size:11px;opacity:.5;white-space:nowrap}.olab span.n{opacity:1;font-weight:700}
-.pay{margin:12px 16px;background:var(--bg);border:1px solid rgba(232,89,12,.4);border-radius:var(--r-l);padding:18px;box-shadow:0 0 0 4px var(--soft)}
-.pay .amt{font-size:32px;font-weight:800;letter-spacing:-.045em;margin:0 0 12px}
-.pinfo{background:var(--page);border-radius:var(--r-s);padding:12px 14px;font-size:14px;white-space:pre-line;line-height:1.5;color:var(--text)}
-.or{display:flex;align-items:center;gap:10px;color:var(--hint);font-size:13px;margin:14px 0 2px}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
-.pin{text-align:center}.pin .digits{display:flex;gap:8px;justify-content:center;margin-top:10px}.pin .digits b{width:46px;height:56px;border-radius:var(--r-s);background:var(--ink);color:#fff;display:grid;place-items:center;font-size:28px;font-weight:800;letter-spacing:0}
-.rcpt .rh{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:16px}.rcpt .rh .ic{color:var(--accent)}
-.ri{display:flex;gap:12px;align-items:flex-start;padding:7px 0}.ri .q{min-width:28px;height:28px;border-radius:9px;background:var(--page);display:grid;place-items:center;font-weight:700;font-size:13px}.ri .rn{flex:1;font-weight:550;padding-top:3px}.ri .rn small{display:block;color:var(--hint);font-weight:400;font-size:13px}.ri .rp{padding-top:3px;font-variant-numeric:tabular-nums}
-.dd{border-top:1.5px dashed rgba(23,20,18,.16);margin:12px 0}.rr{display:flex;justify-content:space-between;color:var(--hint);font-size:14px;padding:3px 0;font-variant-numeric:tabular-nums}
-.rr.rt{color:var(--text);font-size:20px;font-weight:800;letter-spacing:-.03em;padding-top:10px}
-.fresh{display:flex;align-items:center;gap:8px;margin:16px 20px -6px;font-weight:700;color:var(--ok)}.oact .btn{margin-top:8px}.oact .btn:first-child{margin-top:0}
+.olab{display:flex;gap:4px}.olab span{flex:1;text-align:center;font-size:11px;opacity:.55;white-space:nowrap}.olab span.n{opacity:1;font-weight:600}
+.pay{margin:12px 16px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-l);padding:20px;box-shadow:0 1px 0 var(--line),0 8px 24px -16px rgba(23,20,18,.18)}
+.pay .amt{font-size:32px;font-weight:600;letter-spacing:-.02em;margin:4px 0 16px;font-variant-numeric:tabular-nums}
+.pinfo{background:var(--page);border-radius:var(--r-s);padding:12px 16px;font-size:14px;white-space:pre-line;line-height:1.5;color:var(--text)}
+.or{display:flex;align-items:center;gap:12px;color:var(--hint);font-size:13px;margin:16px 0 4px}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.pin{text-align:center}.pin .digits{display:flex;gap:8px;justify-content:center;margin-top:10px}.pin .digits b{width:48px;height:56px;border-radius:var(--r-s);background:var(--ink);color:#fff;display:grid;place-items:center;font-size:28px;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums}
+.rcpt .rh{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:16px}.rcpt .rh .ic{color:var(--hint)}
+.ri{display:flex;gap:12px;align-items:flex-start;padding:8px 0}.ri .q{min-width:28px;height:28px;border-radius:8px;background:var(--page);display:grid;place-items:center;font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}.ri .rn{flex:1;font-weight:500;padding-top:4px}.ri .rn small{display:block;color:var(--hint);font-weight:400;font-size:13px}.ri .rp{padding-top:4px;font-variant-numeric:tabular-nums}
+.dd{border-top:1.5px dashed rgba(23,20,18,.16);margin:12px 0}.rr{display:flex;justify-content:space-between;color:var(--hint);font-size:14px;padding:4px 0;font-variant-numeric:tabular-nums}
+.rr.rt{color:var(--text);font-size:20px;font-weight:600;letter-spacing:-.01em;padding-top:12px}
+.fresh{display:flex;align-items:center;gap:8px;margin:16px 20px -4px;font-weight:600;color:var(--ok)}.oact .btn{margin-top:8px}.oact .btn:first-child{margin-top:0}
 .chatbox{border-radius:var(--r-s)}
 
 .busy{position:fixed;inset:0;z-index:300;background:rgba(23,20,18,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:24px;animation:bgin .15s ease both}
@@ -457,7 +458,7 @@ function toast(msg) {
 function haptic(kind) { try { tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred(kind || "light"); } catch (e) {} }
 function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} return null; }
 function applyTheme() {
-  // brand colours are fixed (Daily Go look); never take Telegram's theme colours
+  // brand colours are fixed (Mesob Delivery look); never take Telegram's theme colours
   try { if (tg) { tg.setHeaderColor && tg.setHeaderColor("#ffffff"); tg.setBackgroundColor && tg.setBackgroundColor("#f7f5f2"); } } catch (e) {}
 }
 
@@ -553,9 +554,9 @@ window.addEventListener("unhandledrejection", (e) => {
   _busy = 0; const b = document.getElementById("busy"); if (b) b.remove();
   try { toast(T("chat_fail")); } catch (x) {}
 });
-const MARK = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#e8590c"/><g transform="translate(1.8 0)"><path d="M12 9.5h4.6a6.5 6.5 0 0 1 0 13H12z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M5.5 13.5H9M5.5 18.5H9" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/></g></svg>';
+const MARK = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#e8590c"/><g transform="translate(2 0)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M10.5 14.5a6.5 6 0 0 1 13 0"/><path d="M17 8.5v-1"/><path d="M9 14.5h16"/><path d="M11 14.8l4.6 4.4-3.6 4.8h10l-3.6-4.8 4.6-4.4"/><path d="M3.5 13h3M3.5 18h3" stroke-opacity=".75" stroke-width="2"/></g></svg>';
 function wordmark() {
-  const parts = String((typeof S !== "undefined" && S.boot && S.boot.brand) || "Daily Go").trim().split(/\s+/), last = parts.pop();
+  const parts = String((typeof S !== "undefined" && S.boot && S.boot.brand) || "Mesob Delivery").trim().split(/\s+/), last = parts.pop();
   return `<span class="wm">${MARK}<span>${parts.length ? esc(parts.join(" ")) + " " : ""}<em>${esc(last)}</em></span></span>`;
 }
 window.wordmark = wordmark;
@@ -982,7 +983,7 @@ async function vOrder(p) {
   const row = (l, v, neg) => v ? `<div class="rr"><span>${l}</span><span>${neg ? "−" : ""}${money(v)}</span></div>` : "";
   const items = o.items.map((i) => `<div class="ri"><span class="q">${i.qty}</span><span class="rn">${esc(i.name)}${i.variant ? " · " + esc(i.variant) : ""}${i.note ? `<small>${ic("edit", "xs")} ${esc(i.note)}</small>` : ""}</span><span class="rp">${money(i.total)}</span></div>`).join("");
   const HI = { awaiting_payment: "card", payment_review: "hour", awaiting_shop: "hour", preparing: "bowl", ready: "box", awaiting_balance: "card", picked_up: "bike", delivered: "checkc", cancelled: "xc" };
-  const tone = o.status === "delivered" ? "ok" : o.status === "cancelled" ? "bad" : "";
+  const tone = o.status === "delivered" ? "ok" : o.status === "cancelled" ? "bad" : o.status === "picked_up" ? "moving" : "";
   const keys = ["paid", "accepted", "preparing", "onway", "delivered"];
   const hint = T("h_" + o.status); const hintOk = hint && hint !== "h_" + o.status;
   const hero = `<div class="ohero ${tone}"><div class="top"><div class="ib">${ic(HI[o.status] || "box")}</div><div style="min-width:0"><small>#${esc(o.code)} · ${esc(o.shop)}</small><h2>${T("status_" + o.status)}</h2></div></div>

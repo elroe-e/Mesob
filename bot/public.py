@@ -19,9 +19,8 @@ main{max-width:720px;margin:0 auto;padding:12px}.card{background:#fff;border:1px
 h2{margin:20px 4px 6px;font-size:12px;color:var(--hint);text-transform:uppercase;letter-spacing:.09em}.price{font-weight:700;white-space:nowrap}
 .cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px}.cats a{background:#fff;border-radius:99px;padding:7px 14px;white-space:nowrap;border:1px solid var(--line);font-weight:600;font-size:14px}
 .cats a.on{background:var(--ink);color:#fff;border-color:var(--ink)}footer{text-align:center;color:var(--hint);font-size:13px;padding:24px}"""
-MARK = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#e8590c"/><g transform="translate(1.8 0)">'
-        '<path d="M12 9.5h4.6a6.5 6.5 0 0 1 0 13H12z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>'
-        '<path d="M5.5 13.5H9M5.5 18.5H9" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/></g></svg>')
+# Logo: a mesob (woven basket table) with delivery speed lines
+MARK = ('<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#e8590c"/><g transform="translate(2 0)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M10.5 14.5a6.5 6 0 0 1 13 0"/><path d="M17 8.5v-1"/><path d="M9 14.5h16"/><path d="M11 14.8l4.6 4.4-3.6 4.8h10l-3.6-4.8 4.6-4.4"/><path d="M3.5 13h3M3.5 18h3" stroke-opacity=".75" stroke-width="2"/></g></svg>')
 
 
 def wordmark():

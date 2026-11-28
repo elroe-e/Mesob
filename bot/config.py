@@ -25,7 +25,7 @@ def _path(value, default):
 
 BOT_TOKEN = os.getenv("BOT_TOKEN", "")
 BOT_USERNAME = os.getenv("BOT_USERNAME", "YourDeliveryBot").lstrip("@")
-BRAND = os.getenv("BRAND_NAME", "Daily Go")
+BRAND = os.getenv("BRAND_NAME", "Mesob Delivery")
 WEBHOOK_SECRET = os.getenv("WEBHOOK_SECRET", "change-me-webhook")
 CRON_SECRET = os.getenv("CRON_SECRET", "change-me-cron")
 BASE_URL = os.getenv("BASE_URL", "").rstrip("/")

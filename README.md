@@ -1,4 +1,4 @@
-# Bishoftu Delivery Bot
+# Mesob Delivery
 
 Multi-shop Telegram delivery bot: customers (Amharic/English), shop owners & staff, riders, admins.
 Flask webhook + SQLite. Customer screens are bilingual; shop/rider/admin panels are English.
@@ -209,8 +209,8 @@ With an https `BASE_URL`, the bot home is a single **Open the app** button; staf
 - **Shop insights** (Shop tab > Sales report > Best sellers & busy hours): sales, net after commission, average order, cancelled, repeat customers, busy-hours chart, best sellers, day by day. Owner and admin only (not staff).
 - Test: `tests/test_trust.py`.
 
-## Round 23: Daily Go brand and design system
-- **Brand:** name "Daily Go" (config `BRAND_NAME`; if your `.env` sets BRAND_NAME, change it there). Logo = orange rounded mark with a "D" and speed lines, wordmark "Daily **Go**". Served at `/logo.svg` (also the favicon).
+## Round 23: brand and design system (renamed to Mesob Delivery in round 27)
+- **Brand:** name "Mesob Delivery" (config `BRAND_NAME`; if your `.env` sets BRAND_NAME, change it there). Logo = orange rounded mark with a mesob (covered basket table) and speed lines, wordmark "Mesob **Delivery**". Served at `/logo.svg` (also the favicon).
 - **Rules:** warm neutral base (`#f7f5f2`), ink `#1b1714` for text/banners, ONE orange `#e8590c` for the main action; green/amber/red only for status. Inter + Noto Sans Ethiopic. Three radii only (12/16/24), pills 99. Line icons only (no emoji in the interface; an observer in `index.html` swaps UI emoji for line icons, add new ones to `EMO`/`ICONS`). Chat messages keep emoji.
 - Dark ink promo banners and wallet card, neutral sand placeholders for shops/items without photos, translucent top and bottom bars, softer shadows, tabular numbers.
 - Public pages and login screen use the same logo and style.
