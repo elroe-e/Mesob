@@ -39,4 +39,5 @@ DB_PATH = _path(os.getenv("DB_PATH"), os.path.join(DATA_DIR, "deliverybot.sqlite
 BACKUP_DIR = _path(os.getenv("BACKUP_DIR"), os.path.join(DATA_DIR, "backups"))
 BACKUPS_KEEP = int(os.getenv("BACKUPS_KEEP", "14"))
 BG_THREAD = os.getenv("ENABLE_BG_THREAD", "0" if ON_VERCEL else "1") == "1"  # serverless: use the /cron URL instead
+DEMO_DATA = os.getenv("DEMO_DATA", "0") == "1"  # trials only: fill an empty database with demo shops
 TZ_OFFSET_HOURS = 3  # Ethiopia (EAT, UTC+3)

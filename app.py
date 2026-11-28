@@ -14,6 +14,9 @@ COMMANDS = [("start", "Open the app"), ("lang", "Change language"), ("help", "He
 
 app = Flask(__name__)
 db.init_db()
+if config.DEMO_DATA:
+    from bot import demo
+    demo.seed()
 load_all()
 from bot.miniapp import bp as miniapp_bp
 app.register_blueprint(miniapp_bp)
