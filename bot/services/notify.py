@@ -24,7 +24,7 @@ def _lane(uid):
 
 
 def _background_ok():
-    return not isinstance(runtime.get_tg(), FakeTg) and os.getenv("NOTIFY_SYNC") != "1"
+    return not isinstance(runtime.get_tg(), FakeTg) and os.getenv("NOTIFY_SYNC", "1" if os.getenv("VERCEL") else "0") != "1"  # serverless freezes background threads
 
 
 def _safe(fn, *a):

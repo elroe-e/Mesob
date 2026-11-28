@@ -22,7 +22,7 @@ from .util import esc, fmt_dt, now, to_int
 log = logging.getLogger("bot.miniapp")
 bp = Blueprint("miniapp", __name__)
 WEB_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web")
-PHOTO_DIR = os.path.join(config.ROOT, "data", "photos")
+PHOTO_DIR = os.path.join(config.DATA_DIR, "photos")
 MAX_AGE = 86400
 
 
